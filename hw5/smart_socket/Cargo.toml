@@ -1,0 +1,8 @@
+[package]
+name = "smart_socket"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+# rust-библиотека, статическая и динамическая с Си ABI
+crate-type = ["rlib", "staticlib", "cdylib"]

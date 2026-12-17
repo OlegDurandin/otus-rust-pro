@@ -1,0 +1,8 @@
+[package]
+name = "static_app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# в коде не используется, нужен только чтобы cargo собрал libsmart_socket.a раньше нас
+smart_socket = { path = "../smart_socket" }
