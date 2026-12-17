@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+}
+header h1 { font-size: 18px; margin: 0; }
+header .muted { color: #dbeafe; }
+header button { margin-left: auto; }
+
+#loading { font-style: italic; }
+
+#error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 20px 0;
+  padding: 8px 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+}
+#error button { background: none; border: none; font-size: 18px; color: inherit; cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  align-self: start;
+}
+
+h2 { font-size: 16px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 16px 0 8px; }
+
+.muted { color: #6b7280; }
+
+.list { list-style: none; padding: 0; margin: 0 0 10px; }
+.list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.list li:hover { background: #eff6ff; }
+.list li.selected { background: #dbeafe; font-weight: 600; }
+.list li .badge { color: #6b7280; font-weight: normal; }
+
+.status-on { color: #15803d; }
+.status-off { color: #9ca3af; }
+
+form { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+input, select { padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; font: inherit; }
+input { flex: 1; min-width: 120px; }
+
+button {
+  padding: 5px 12px;
+  border: 1px solid #2563eb;
+  border-radius: 4px;
+  background: white;
+  color: #2563eb;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #eff6ff; }
+button.danger { border-color: #dc2626; color: #dc2626; }
+button.danger:hover { background: #fef2f2; }
+button.link { border: none; padding: 0; margin-top: 8px; color: #6b7280; text-decoration: underline; }
+
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+dt { color: #6b7280; }
+dd { margin: 0; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e5e7eb; }
+
+#report { margin-top: 0; }
+#device-info + #report:not([hidden]) { margin-top: 20px; }

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Умный дом</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Умный дом</h1>
+    <span id="backend" class="muted"></span>
+    <span id="loading" hidden>загрузка…</span>
+    <button id="report-btn">Отчёт о доме</button>
+  </header>
+
+  <div id="error" hidden>
+    <span></span>
+    <button id="error-close" title="закрыть">×</button>
+  </div>
+
+  <main>
+    <section id="rooms-panel">
+      <h2>Комнаты</h2>
+      <ul id="rooms" class="list"></ul>
+      <p id="rooms-empty" class="muted" hidden>Комнат пока нет</p>
+      <form id="room-form">
+        <input id="room-name" placeholder="Название комнаты" required>
+        <button>Добавить</button>
+      </form>
+      <button id="refresh-btn" class="link">обновить список</button>
+    </section>
+
+    <section id="room-panel">
+      <p id="room-none" class="muted">Выберите комнату слева</p>
+      <div id="room-info" hidden>
+        <h2 id="room-title"></h2>
+        <dl>
+          <dt>ID</dt><dd id="room-id"></dd>
+          <dt>Устройств</dt><dd id="room-count"></dd>
+        </dl>
+        <button id="room-delete" class="danger">Удалить комнату</button>
+
+        <h3>Устройства</h3>
+        <ul id="devices" class="list"></ul>
+        <p id="devices-empty" class="muted" hidden>В комнате нет устройств</p>
+
+        <form id="device-form">
+          <input id="device-name" placeholder="Название устройства" required>
+          <select id="device-kind">
+            <option value="socket">розетка</option>
+            <option value="thermometer">термометр</option>
+          </select>
+          <select id="device-status">
+            <option value="on">включено</option>
+            <option value="off">выключено</option>
+          </select>
+          <button>Добавить</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="side-panel">
+      <div id="device-info" hidden>
+        <h2>Устройство</h2>
+        <dl>
+          <dt>ID</dt><dd id="device-id"></dd>
+          <dt>Название</dt><dd id="device-title"></dd>
+          <dt>Тип</dt><dd id="device-type"></dd>
+          <dt>Состояние</dt><dd id="device-state"></dd>
+        </dl>
+        <button id="device-delete" class="danger">Удалить устройство</button>
+      </div>
+
+      <div id="report" hidden>
+        <h2>Отчёт о доме</h2>
+        <dl>
+          <dt>Комнат</dt><dd id="r-rooms"></dd>
+          <dt>Устройств</dt><dd id="r-devices"></dd>
+          <dt>Розеток</dt><dd id="r-sockets"></dd>
+          <dt>Термометров</dt><dd id="r-thermometers"></dd>
+          <dt>Включено</dt><dd id="r-on"></dd>
+          <dt>Выключено</dt><dd id="r-off"></dd>
+        </dl>
+        <h3>По комнатам</h3>
+        <table>
+          <thead><tr><th>Комната</th><th>Устройств</th></tr></thead>
+          <tbody id="r-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

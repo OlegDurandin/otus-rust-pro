@@ -1,0 +1,17 @@
+[package]
+name = "desktop"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+shared = { path = "../shared" }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
+
+[dev-dependencies]
+backend = { path = "../backend" }
+tokio = { version = "1", features = ["full"] }
